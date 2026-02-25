@@ -1,0 +1,82 @@
+<div class="theme-container" [ngClass]="{'light-mode': !isDarkMode}">
+  
+  <div class="floating-symbols">
+    <span class="symbol">€</span>
+    <span class="symbol">$</span>
+    <span class="symbol">£</span>
+    <span class="symbol">¥</span>
+    <span class="symbol">₹</span>
+    <span class="symbol">₿</span>
+    <span class="symbol">₣</span>
+  </div>
+
+  <div class="anti-gravity-container">
+    <div class="card-wrapper" 
+         [style.transform]="'rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg)'">
+      <div class="glass-card">
+        
+        <div class="loading-overlay" [ngClass]="{'active': isLoading}">
+          <div class="spinner"></div>
+        </div>
+
+        <div class="header">
+          <h2 class="title">Currency Exchange</h2>
+          <button class="theme-toggle" (click)="toggleTheme()" aria-label="Toggle theme">
+            {{ isDarkMode ? '☀️' : '🌙' }}
+          </button>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">You Pay</label>
+          <div class="input-controls">
+            <input type="number" 
+                   class="amount-input" 
+                   [(ngModel)]="amount" 
+                   (ngModelChange)="onAmountChange()"
+                   placeholder="0.00" 
+                   min="0">
+            <select class="currency-select" 
+                    [(ngModel)]="fromCurrency" 
+                    (ngModelChange)="onFromCurrencyChange()">
+              <option *ngFor="let curr of currencies" [value]="curr">{{curr}}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="swap-container">
+          <button class="swap-btn" (click)="swapCurrencies()" aria-label="Swap currencies">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+               <polyline points="16 3 21 8 16 13"></polyline>
+               <line x1="21" y1="8" x2="3" y2="8"></line>
+               <polyline points="8 21 3 16 8 11"></polyline>
+               <line x1="3" y1="16" x2="21" y2="16"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">You Get</label>
+          <div class="input-controls">
+            <div class="read-only-amount">
+              {{ convertedAmount | number:'1.2-4' }}
+            </div>
+            <select class="currency-select" 
+                    [(ngModel)]="toCurrency" 
+                    (ngModelChange)="onToCurrencyChange()">
+              <option *ngFor="let curr of currencies" [value]="curr">{{curr}}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="rate-info" *ngIf="!hasError && exchangeRate">
+          <span>1 {{fromCurrency}} = {{exchangeRate | number:'1.2-6'}} {{toCurrency}}</span>
+        </div>
+        
+        <div class="error-msg" *ngIf="hasError">
+          Failed to fetch live rates. Please try again.
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
